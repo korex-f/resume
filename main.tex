@@ -91,28 +91,12 @@
 
 %----------HEADING----------
 \begin{center}
-    \textbf{\Huge \scshape Idris Akorede Ibrahim} \\ \vspace{1pt}
+    \textbf{\Huge \scshape Idris Akorede Ibrahim} \\ \vspace{2pt}
+    \textbf{Data \& AI Platform Engineer} \\ \vspace{2pt}
     \small Ibadan, Nigeria $|$ +234 706 112 4429 $|$ \link{mailto:idrisakoredeibrahim@gmail.com}{idrisakoredeibrahim@gmail.com} \\
     \link{https://www.linkedin.com/in/idris-ibrahim-444b67144}{linkedin.com/in/idris-ibrahim-444b67144} $|$
     \link{https://github.com/korex-f}{github.com/korex-f}
 \end{center}
-
-%-----------EXPERIENCE-----------
-\section{Experience}
-  \resumeSubHeadingListStart
-
-    % TODO: Dangote Refineries procurement automation (awaiting details)
-    % TODO: Debson Engineering Company Limited contracts tracking (awaiting details)
-
-    \resumeSubheading
-      {AI Evaluator / Data Annotator}{2025 -- Present}
-      {Handshake -- Independent Contractor (Part-Time)}{Remote}
-      \resumeItemListStart
-        \resumeItem{Evaluate text, image, and AI-generated responses for factual support, instruction adherence, and prompt alignment against detailed rubrics}
-        \resumeItem{Write concise justifications for ratings and apply evaluation criteria consistently across independent, guideline-driven tasks}
-      \resumeItemListEnd
-
-  \resumeSubHeadingListEnd
 
 %-----------OPEN SOURCE-----------
 \section{Open Source}
@@ -142,17 +126,31 @@
   \resumeSubHeadingListStart
 
     \resumeProjectHeading
-      {\textbf{\link{https://github.com/korex-f/african-football-pipeline}{African Football Data Pipeline}} $|$ \emph{Python, Playwright, Airflow, PostgreSQL}}{2025 -- Present}
+      {\textbf{\link{https://github.com/korex-f/african-football-pipeline}{African Football Data Pipeline}} $|$ \emph{Python, Airflow, PostgreSQL, Playwright, Docker}}{2025 -- Present}
       \resumeItemListStart
-        \resumeItem{Built a typed pipeline that scrapes Soccerway and RSSSF match data for national leagues of 47 African countries, normalizes team names, and checks results against final tables}
-        \resumeItem{Load seasons into PostgreSQL through a migration runner and export JSON and OpenFootball text; maintain 10 leagues upstream in \link{https://github.com/openfootball/world}{openfootball/world} with write access}
-        \resumeItem{Enforce quality with regression tests on saved web pages, basedpyright and pre-commit checks in CI, and architecture decision records}
+        \resumeItem{Built a typed pipeline, orchestrated by Airflow DAGs in Docker Compose, that collects historical match data for the national leagues of 47 African countries from Soccerway and RSSSF}
+        \resumeItem{Designed a PostgreSQL store with a migration runner and pluggable source adapters; normalize team names through canonical aliases and validate results against final tables before export}
+        \resumeItem{Enforce quality with regression tests on saved web pages, basedpyright and pre-commit checks in CI, and decision records; maintain 10 leagues upstream in \link{https://github.com/openfootball/world}{openfootball/world} with write access}
       \resumeItemListEnd
 
     \resumeProjectHeading
-      {\textbf{\link{https://github.com/korex-f/tugboat}{Tugboat}} $|$ \emph{QML, aria2, yt-dlp, rclone, systemd}}{2026}
+      {\textbf{\link{https://github.com/korex-f/NPFL-etl_pipeline}{NPFL Match Data Warehouse}} $|$ \emph{Python, PostgreSQL, dbt, Docker, cron}}{Oct 2025}
       \resumeItemListStart
-        \resumeItem{Built a Linux desktop download manager that queues HTTP, torrent, yt-dlp media, and rclone cloud transfers together, run by systemd user services with a random RPC secret and owner-only config}
+        \resumeItem{Built a containerized ELT pipeline that loads scraped league matches into PostgreSQL staging tables and models them with dbt into fact and dimension marts and analytics views, scheduled daily with cron}
+      \resumeItemListEnd
+
+  \resumeSubHeadingListEnd
+
+%-----------EXPERIENCE-----------
+\section{Experience}
+  \resumeSubHeadingListStart
+
+    \resumeSubheading
+      {AI Evaluator / Data Annotator}{2025 -- Present}
+      {Handshake -- Independent Contractor (Part-Time)}{Remote}
+      \resumeItemListStart
+        \resumeItem{Evaluate text, image, and AI-generated responses for factual support, instruction adherence, and prompt alignment against detailed rubrics}
+        \resumeItem{Label and categorize model outputs with written rating justifications, applying evaluation criteria consistently across independent tasks}
       \resumeItemListEnd
 
   \resumeSubHeadingListEnd
@@ -161,10 +159,11 @@
 \section{Skills}
  \begin{itemize}[leftmargin=0.15in, label={}]
     \small{\item{
-     \textbf{Languages}{: Python, SQL, TypeScript, Dart, Bash, QML} \\
-     \textbf{Data}{: Apache Airflow, PostgreSQL, MySQL, SQLite, dbt, Pandas, Playwright, Supabase} \\
-     \textbf{DevOps \& Cloud}{: Docker, GitHub Actions, Git, Linux, pytest, AWS (S3, IAM, EC2), Terraform} \\
-     \textbf{AI Evaluation}{: Rubric-based evaluation, data annotation, content review, written justification}
+     \textbf{Languages}{: Python, SQL, TypeScript, Bash} \\
+     \textbf{Data Platform}{: Apache Airflow, dbt, PostgreSQL, MySQL, SQLite, Pandas, Playwright, Supabase} \\
+     \textbf{Infrastructure}{: Docker, Docker Compose, GitHub Actions, Terraform, AWS (S3, IAM, EC2), Linux} \\
+     \textbf{Quality \& Tooling}{: pytest, data validation, ruff, mypy, basedpyright, pre-commit, Git} \\
+     \textbf{AI Evaluation}{: Rubric-based evaluation of model outputs, data annotation, written justification}
     }}
  \end{itemize}
 
@@ -173,10 +172,10 @@
   \resumeSubHeadingListStart
     \resumeSubheading
       {Obafemi Awolowo University}{Ile-Ife, Nigeria}
-      {B.Sc. Mechanical Engineering}{}
+      {B.Sc. Mechanical Engineering}{2024}
     \resumeSubheading
-      {CoreDataEngineers}{2025}
-      {Data Engineering Bootcamp}{Remote}
+      {CoreDataEngineers}{Remote}
+      {Data Engineering Bootcamp}{Sep 2025 -- Dec 2025}
   \resumeSubHeadingListEnd
 
 \end{document}
