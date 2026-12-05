@@ -1,0 +1,45 @@
+name: Build and deploy resume
+
+# One-time repo setup:
+#   1. Settings > Pages > Source: "Deploy from a branch", branch gh-pages / (root)
+#   2. Settings > Actions > General > Workflow permissions: "Read and write"
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Compile LaTeX with latexmk
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: main.tex
+          latexmk_use_lualatex: false
+          args: -pdf -interaction=nonstopmode -halt-on-error -file-line-error -outdir=_build
+
+      - name: Rename PDF
+        run: |
+          mkdir -p public
+          mv _build/main.pdf public/IDRIS_IBRAHIM.pdf
+
+      - name: Publish to gh-pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: gh-pages
+          publish_dir: ./public
+          force_orphan: true
