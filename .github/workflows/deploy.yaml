@@ -34,7 +34,7 @@ jobs:
       - name: Rename PDF
         run: |
           mkdir -p public
-          mv _build/main.pdf public/IDRIS_IBRAHIM.pdf
+          cp _build/main.pdf public/IDRIS_IBRAHIM.pdf  # _build is root-owned (Docker), so copy
 
       - name: Publish to gh-pages
         uses: peaceiris/actions-gh-pages@v4
